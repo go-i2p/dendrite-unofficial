@@ -103,7 +103,7 @@ global:
 
     # Persistent directory to store JetStream streams in. This directory
     # should be preserved across Dendrite restarts.
-    storage_path: ./
+    storage_path: /var/lib/dendrite/
 
     # The prefix to use for stream names for this homeserver - really only
     # useful if running more than one Dendrite on the same NATS deployment.
@@ -256,7 +256,7 @@ media_api:
     conn_max_lifetime: -1
 
   # Storage path for uploaded media. May be relative or absolute.
-  base_path: ./media_store
+  base_path: /var/lib/dendrite/media_store
 
   # The maximum allowed file size (in bytes) for media uploads to this homeserver
   # (0 = unlimited). If using a reverse proxy, ensure it allows requests at
@@ -370,7 +370,7 @@ logging:
     # The logging level, must be one of debug, info, warn, error, fatal, panic.
     level: info
     params:
-      path: ./logs
+      path: /var/lib/dendrite/logs
 
 relay_api:
   database:
